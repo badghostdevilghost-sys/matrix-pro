@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1020" />
+  <title>Matrix Pro — Advanced Matrix Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Matrix Pro home"><span class="brand-mark">M<span>×</span></span><span>matrix<span class="brand-light">pro</span><small>LINEAR ALGEBRA WORKSPACE</small></span></a>
+    <nav><a class="nav-active" href="#calculator">Calculator</a><a href="#features">Features</a><a href="#guide">Quick guide</a></nav>
+    <div class="top-status"><span class="status-dot"></span> All systems ready</div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy"><div class="eyebrow"><span class="eyebrow-line"></span> YOUR LINEAR ALGEBRA WORKSPACE</div>
+        <h1>Think in matrices.<br><span>Calculate with clarity.</span></h1>
+        <p>A powerful, intuitive workspace for matrix operations. Enter your values, choose an operation, and get accurate results in seconds.</p>
+        <div class="hero-meta"><span><i class="mini-check">✓</i> 8 core operations</span><span><i class="mini-check">✓</i> Live matrix editing</span><span><i class="mini-check">✓</i> Step-ready results</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="matrix-float mf-one">2 <b>1</b><br>0 <b>3</b></div><div class="matrix-float mf-two">4 <b>−1</b><br>2 <b>5</b></div><div class="hero-symbol">A<span>×</span>B</div><div class="hero-caption">PRECISION / SIMPLICITY / POWER</div></div>
+    </section>
+
+    <section class="workspace" id="calculator">
+      <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> WORKSPACE</div><h2>Matrix calculator</h2><p>Set your dimensions, fill in the values, and run an operation.</p></div><div class="workspace-tag"><span class="sparkle">✦</span> Interactive mode</div></div>
+      <div class="calculator-shell">
+        <aside class="control-panel">
+          <div class="panel-label">01 <span>OPERATION</span></div>
+          <label class="field-label" for="operation">Choose calculation</label>
+          <div class="select-wrap"><select id="operation"><option value="add">Addition · A + B</option><option value="subtract">Subtraction · A − B</option><option value="multiply">Multiplication · A × B</option><option value="transposeA">Transpose · Aᵀ</option><option value="determinantA">Determinant · det(A)</option><option value="inverseA">Inverse · A⁻¹</option><option value="scalarA">Scalar multiplication · kA</option><option value="traceA">Trace · tr(A)</option><option value="rankA">Rank · rank(A)</option></select><span>⌄</span></div>
+          <div class="panel-divider"></div>
+          <div class="panel-label">02 <span>MATRIX SIZE</span></div>
+          <div class="size-block"><div class="size-title">Matrix A <span id="sizeALabel">2 × 2</span></div><div class="size-controls"><label>Rows <select id="rowsA"><option>2</option><option>3</option><option>4</option><option>5</option></select></label><span>×</span><label>Cols <select id="colsA"><option>2</option><option>3</option><option>4</option><option>5</option></select></label></div></div>
+          <div class="size-block" id="matrixBSize"><div class="size-title">Matrix B <span id="sizeBLabel">2 × 2</span></div><div class="size-controls"><label>Rows <select id="rowsB"><option>2</option><option>3</option><option>4</option><option>5</option></select></label><span>×</span><label>Cols <select id="colsB"><option>2</option><option>3</option><option>4</option><option>5</option></select></label></div></div>
+          <div class="scalar-block hidden" id="scalarBlock"><label class="field-label" for="scalar">Scalar value (k)</label><input id="scalar" type="number" value="2" step="any"></div>
+          <div class="panel-divider"></div>
+          <div class="panel-label">03 <span>TOOLS</span></div>
+          <div class="tool-row"><button id="randomBtn" class="tool-btn"><span>✧</span> Random values</button><button id="clearBtn" class="tool-btn"><span>⌫</span> Clear all</button></div>
+          <button id="calculateBtn" class="calculate-btn">Calculate result <span>↗</span></button>
+          <div class="keyboard-note"><span>⌘</span> Tip: Press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to calculate</div>
+        </aside>
+
+        <div class="matrix-area">
+          <div class="matrix-inputs">
+            <div class="matrix-card"><div class="matrix-card-head"><div><span class="matrix-letter a-letter">A</span><div><strong>Matrix A</strong><small>Input values</small></div></div><span class="dimension" id="dimA">2 × 2</span></div><div class="matrix-grid-wrap"><div class="bracket left-bracket"></div><div class="matrix-grid" id="gridA"></div><div class="bracket right-bracket"></div></div><div class="matrix-foot"><span class="tiny-dot a-dot"></span> <span id="countA">4 elements</span><span class="matrix-foot-right">Editable cells</span></div></div>
+            <div class="operator-chip" id="operatorChip">+</div>
+            <div class="matrix-card" id="matrixBCard"><div class="matrix-card-head"><div><span class="matrix-letter b-letter">B</span><div><strong>Matrix B</strong><small>Input values</small></div></div><span class="dimension" id="dimB">2 × 2</span></div><div class="matrix-grid-wrap"><div class="bracket left-bracket"></div><div class="matrix-grid" id="gridB"></div><div class="bracket right-bracket"></div></div><div class="matrix-foot"><span class="tiny-dot b-dot"></span> <span id="countB">4 elements</span><span class="matrix-foot-right">Editable cells</span></div></div>
+          </div>
+          <div class="result-card" id="resultCard"><div class="result-head"><div><span class="result-icon">✦</span><div><strong>Result</strong><small id="resultSubtitle">Your answer will appear here</small></div></div><button class="copy-btn" id="copyBtn" disabled>▢ Copy result</button></div><div class="result-content" id="resultContent"><div class="empty-result"><div class="empty-icon">∑</div><strong>Ready when you are</strong><span>Choose an operation and calculate to see your result.</span></div></div><div class="result-bottom"><span><i class="tiny-dot result-dot"></i> RESULT OUTPUT</span><span id="resultShape">AWAITING INPUT</span></div></div>
+          <div class="error-message" id="errorMessage" role="alert"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features" id="features"><div class="section-heading centered"><div class="eyebrow"><span class="eyebrow-line"></span> BUILT FOR CLARITY <span class="eyebrow-line"></span></div><h2>Everything you need.<br><span>Nothing in your way.</span></h2><p>From everyday calculations to more involved linear algebra, stay focused on the math.</p></div><div class="feature-grid"><article class="feature-card"><div class="feature-icon purple">⌗</div><h3>Core operations</h3><p>Add, subtract, multiply, transpose, and more — all in one clean workspace.</p><span>01 / OPERATIONS</span></article><article class="feature-card"><div class="feature-icon cyan">▦</div><h3>Flexible dimensions</h3><p>Work with matrices from 2 × 2 up to 5 × 5. Resize whenever you need.</p><span>02 / FLEXIBILITY</span></article><article class="feature-card"><div class="feature-icon coral">◈</div><h3>Instant results</h3><p>Clear, readable output with copy support, built for a smooth workflow.</p><span>03 / PRODUCTIVITY</span></article></div></section>
+    <section class="guide" id="guide"><div><div class="eyebrow"><span class="eyebrow-line"></span> GET STARTED</div><h2>Three steps.<br><span>One clear answer.</span></h2></div><div class="guide-steps"><div><b>01</b><section><strong>Choose an operation</strong><p>Select the matrix calculation you want to perform.</p></section></div><div><b>02</b><section><strong>Enter your values</strong><p>Adjust the dimensions and fill in each matrix cell.</p></section></div><div><b>03</b><section><strong>Calculate & copy</strong><p>Run the calculation and copy the result when you're done.</p></section></div></div></section>
+  </main>
+  <footer><a class="brand footer-brand" href="#top"><span class="brand-mark">M<span>×</span></span><span>matrix<span class="brand-light">pro</span><small>LINEAR ALGEBRA WORKSPACE</small></span></a><span>Designed for clear thinking. Built for precise calculations.</span><span>© 2026 MATRIX PRO</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
